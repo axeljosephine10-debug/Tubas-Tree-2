@@ -59,7 +59,7 @@ addLayer("n", {
       11: {
         title: "Tuba Multiplier",
         description: "Multiply tuba gain by 5.",
-        cost: new Decimal(2000),
+        cost: new Decimal(200),
         unlocked() {return getBuyableAmount("n",13).gte(1) || hasAchievement("g",15)},
         currencyDisplayName: "tubas",
         currencyInternalName: "points",
@@ -67,7 +67,7 @@ addLayer("n", {
       12: {
         title: "Generator Efficiency",
         description: "Generator production is squared by turning the knob to \"Very Fine\".",
-        cost: new Decimal(10000),
+        cost: new Decimal(500),
         unlocked() {return getBuyableAmount("n",13).gte(1) || hasAchievement("g",15)},
         currencyDisplayName: "tubas",
         currencyInternalName: "points",
@@ -75,7 +75,7 @@ addLayer("n", {
       13: {
         title: "Time Warping",
         description: "The Time Accelerator multiplier per purchase is better.<br>(1.2x -> 1.25x)",
-        cost: new Decimal(1e6),
+        cost: new Decimal(1e3),
         unlocked() {return getBuyableAmount("n",13).gte(1) || hasAchievement("g",15)},
         currencyDisplayName: "tubas",
         currencyInternalName: "points",
@@ -83,7 +83,7 @@ addLayer("n", {
       14: {
         title: "No Strings Attached (probably)",
         description: "Free Accelerator Boosts now give free Time Accelerators. Tuba forgot to add the effect.",
-        cost: new Decimal("1e500"),
+        cost: new Decimal("1e400"),
         unlocked() {return hasAchievement("g",36)},
         currencyDisplayName: "tubas",
         currencyInternalName: "points",
@@ -91,7 +91,7 @@ addLayer("n", {
       15: {
         title: "Bottle O' Enchanting",
         description: "Gain 4x more EXP from all sources!",
-        cost: new Decimal("1e550"),
+        cost: new Decimal("1e450"),
         unlocked() {return hasAchievement("g",36)},
         currencyDisplayName: "tubas",
         currencyInternalName: "points",
@@ -100,12 +100,12 @@ addLayer("n", {
     buyables: {
     11: {
         title: "Generator",
-        cost(x) { return new Decimal(10).mul(new Decimal(2).pow(x)) },
+        cost(x) { return new Decimal(4).mul(new Decimal(2).pow(x)) },
         display() {return `Generates tubas <i>automagically!</i><br>Times Bought: ${formatWhole(getBuyableAmount(this.layer, this.id))}<br>Cost: ${format(this.cost())}<br>Effect: +${format(this.effect())} base tubas/sec`},
         canAfford() {return player.points.gte(this.cost())},
         buy() {
             player.points = player.points.sub(this.cost())
-            setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(100))
         },
         effect(x) {
           prod = x.pow(Decimal.add(hasUpgrade("n",12)?2:1,effectiveLvls("inception").pow(0.85)))
@@ -206,7 +206,7 @@ addLayer("p", {
     baseResource: "tubas", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 456.47, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         if(hasUpgrade("p",12)) mult = mult.mul(3)
